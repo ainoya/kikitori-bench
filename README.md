@@ -39,7 +39,7 @@ Audio, transcripts, run artefacts and reports are all git-ignored; only the synt
 `demo` dataset is committed, as a template for the file format. Point the tooling at
 your own recordings and it works the same way.
 
-## Results (September 2026)
+## Results (December 2026)
 
 122 samples, 3h 05m of Japanese speech per model, every sample under 10 minutes so that
 every provider sees the same set. Judged by `gpt-5.6-luna` at reasoning effort `low`.
@@ -48,19 +48,24 @@ and pairwise tests: **[docs/results.md](docs/results.md)**.
 
 | # | Model | Overall | 95% CI | Proper nouns | Recall | Precision | RTF | ASR cost / audio hour |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | Gemini 3.8 Flash | **76.1%** | [71.5, 80.4] | 62.8% | 87.5% | 83.8% | 0.06x | $0.214 |
-| 2 | Gemini 3.8 Flash (thinking off) | 71.1% | [65.8, 76.3] | 58.6% | 81.0% | 80.7% | 0.04x | $0.093 |
-| 3 | Qwen3.8-Omni-Flash | 70.8% | [66.5, 75.0] | 53.7% | 81.8% | 80.7% | 0.17x | $0.025 |
-| 4 | Qwen3.8-Omni-Flash (thinking off) | 69.8% | [65.6, 73.9] | 48.4% | 82.2% | 82.7% | 0.06x | **$0.007** |
-| 5 | Gemini 3.5 Transcribe | 69.2% | [64.7, 73.6] | 52.8% | 79.1% | 78.8% | 0.03x | $0.302 |
-| 6 | Meta Muse Voice Transcribe | 68.4% | [64.7, 72.0] | 40.1% | 81.2% | 86.1% | 0.16x | $0.180 |
-| 7 | Apple SpeechTranscriber | 68.4% | [64.4, 72.1] | 41.1% | 80.8% | 87.6% | **0.01x** | on-device |
-| 8 | Groq Whisper large-v3 | 66.4% | [62.2, 70.5] | 47.3% | 78.7% | 79.4% | 0.12x | $0.111 |
-| 9 | Qwen3-ASR 1.7B (MLX, 8-bit) | 63.2% | [58.9, 67.2] | 34.1% | 78.6% | 81.4% | 0.12x | on-device |
-| 10 | Grok Voice Transcribe 2.0 | 63.2% | [58.4, 67.8] | 46.2% | 72.6% | 77.5% | 0.02x | $0.100 |
-| 11 | Qwen3-ASR 0.6B (MLX, 8-bit) | 57.8% | [53.1, 62.3] | 34.4% | 71.6% | 75.4% | 0.05x | on-device |
-| 12 | Apple DictationTranscriber | 57.1% | [52.1, 62.1] | 44.0% | 62.7% | 78.6% | 0.03x | on-device |
-| 13 | Grok Voice Transcribe 1.0 | 49.6% | [44.8, 54.5] | 23.6% | 61.7% | 70.2% | 0.02x | $0.100 |
+| 1 | Gemini 4 Hydrogen | **78.6%** | [74.2, 82.4] | 65.5% | 89.4% | 86.1% | 0.41x | $2.44 |
+| 2 | Gemini 4 Hydrogen (low thinking) | 77.5% | [73.0, 81.7] | 63.1% | 88.6% | **88.8%** | 0.05x | $0.402 |
+| 3 | Gemini 3.8 Flash | 76.1% | [71.5, 80.4] | 62.8% | 87.5% | 83.8% | 0.06x | $0.214 |
+| 4 | Cohere Transcribe 2 (MLX) | 72.1% | [67.7, 76.1] | 49.7% | 84.7% | 85.9% | 0.04x | on-device |
+| 5 | Gemini 3.8 Flash (thinking off) | 71.1% | [65.8, 76.3] | 58.6% | 81.0% | 80.7% | 0.04x | $0.093 |
+| 6 | Qwen3.8-Omni-Flash | 70.8% | [66.5, 75.0] | 53.7% | 81.8% | 80.7% | 0.17x | $0.025 |
+| 7 | Gemini Transcribe 1 | 70.5% | [66.1, 75.0] | 55.9% | 78.9% | 82.1% | 0.01x | $0.156 |
+| 8 | Qwen3.8-Omni-Flash (thinking off) | 69.8% | [65.6, 73.9] | 48.4% | 82.2% | 82.7% | 0.06x | **$0.007** |
+| 9 | Gemini 3.5 Transcribe | 69.2% | [64.7, 73.6] | 52.8% | 79.1% | 78.8% | 0.03x | $0.302 |
+| 10 | Cohere Transcribe 2 Nano (MLX) | 68.6% | [64.4, 72.7] | 46.0% | 80.2% | 83.0% | **0.01x** | on-device |
+| 11 | Meta Muse Voice Transcribe | 68.4% | [64.7, 72.0] | 40.1% | 81.2% | 86.1% | 0.16x | $0.180 |
+| 12 | Apple SpeechTranscriber | 68.4% | [64.4, 72.1] | 41.1% | 80.8% | 87.6% | **0.01x** | on-device |
+| 13 | Groq Whisper large-v3 | 66.4% | [62.2, 70.5] | 47.3% | 78.7% | 79.4% | 0.12x | $0.111 |
+| 14 | Qwen3-ASR 1.7B (MLX, 8-bit) | 63.2% | [58.9, 67.2] | 34.1% | 78.6% | 81.4% | 0.12x | on-device |
+| 15 | Grok Voice Transcribe 2.0 | 63.2% | [58.4, 67.8] | 46.2% | 72.6% | 77.5% | 0.02x | $0.100 |
+| 16 | Qwen3-ASR 0.6B (MLX, 8-bit) | 57.8% | [53.1, 62.3] | 34.4% | 71.6% | 75.4% | 0.05x | on-device |
+| 17 | Apple DictationTranscriber | 57.1% | [52.1, 62.1] | 44.0% | 62.7% | 78.6% | 0.03x | on-device |
+| 18 | Grok Voice Transcribe 1.0 | 49.6% | [44.8, 54.5] | 23.6% | 61.7% | 70.2% | 0.02x | $0.100 |
 
 ![Price versus score](docs/charts/price-performance.svg)
 
@@ -68,38 +73,55 @@ and pairwise tests: **[docs/results.md](docs/results.md)**.
 
 ![Score by evaluation axis](docs/charts/score-breakdown.svg)
 
+_Gemini 4 Hydrogen at its default thinking level is left out of the charts - its $2.44 per
+audio hour and 0.41x RTF would squeeze every other model into one corner. The table above
+includes it._
+
 What the numbers said, for my use case:
 
-- **Gemini 3.8 Flash leads**, and every gap below it except its own thinking-off variant,
-  Qwen3.8-Omni-Flash and Meta Muse survives a Bonferroni correction over all 78 pairs.
-- **Thinking buys little here, on either engine.** Turning it off costs Gemini 5.0pp (95% CI
-  [+1.5, +8.9], which the multiple-comparison adjustment widens to [-0.1, +12.3]) and saves
-  56% of the spend and a third of the latency. On Qwen3.8-Omni-Flash it costs 1.0pp
-  ([-1.3, +3.1], not distinguishable) and saves 73% of the spend.
-- **Qwen3.8-Omni-Flash resets the price floor.** Third at 70.8%, with its thinking-off
-  variant fourth at 69.8%; neither is distinguishable from Gemini 3.8 Flash with thinking
-  off (+0.3pp and +1.2pp). What changed is the price. The provider meters audio at 7 tokens
-  per second and bills it at the text input rate, which puts an audio hour at $0.025 with
-  thinking and $0.007 without - against $0.093 for the cheapest engine measured before it.
-  Thinking off is the configuration to use: 85% of the thinking variant's output tokens are
-  reasoning tokens, and they buy 1.0pp. The cost is speed, not quality - 0.17x RTF with
-  thinking is the slowest in the field, though 0.06x without it is mid-pack.
-- **On-device is competitive, for free.** Apple SpeechTranscriber ties Meta Muse for sixth
-  at the lowest latency in the field, and Qwen3-ASR 1.7B on MLX lands within 3.2pp of Groq
-  Whisper (95% CI [+0.1, +6.5] - not distinguishable once adjusted). Neither costs anything
-  per hour, which the price chart cannot show, so they are excluded from it.
+- **Gemini 4 Hydrogen tops the table, but not decisively.** 78.6% is the best score and the
+  best proper-noun F1 measured, yet its lead over Gemini 3.8 Flash is +2.4pp (95% CI
+  [-0.5, +5.3]) - not distinguishable. Against everything else the gap survives a Bonferroni
+  correction over all pairs, except Gemini 3.8 Flash with thinking off (+7.5pp, adjusted
+  [+0.0, +16.6]). At its default thinking level 98% of its output tokens are reasoning tokens,
+  which puts an audio hour at $2.44 (11x Gemini 3.8 Flash), RTF at 0.41x and p95 latency at
+  124 s. Reasoning tokens barely track clip length; they track how hard a clip is - the clips
+  Hydrogen thinks longest about are 12-14pp harder for every other model too.
+- **Hydrogen at `thinkingLevel: low` is the configuration to use.** 77.5% - 1.1pp below the
+  default ([-0.4, +2.7], not distinguishable) and 1.4pp above Gemini 3.8 Flash, also not
+  distinguishable - for a sixth of the spend ($0.402 per audio hour) and an eighth of the
+  latency (0.05x RTF, 7.4 s p95). Its proposition precision, 88.8%, is the highest in the
+  field: less thinking costs recall slightly and fabricates less.
+- **Gemini Transcribe 1 is the faster, cheaper 3.5 Transcribe, not a better one.** 70.5%
+  against 69.2% (+1.3pp, [-1.4, +4.2], not distinguishable), at half the price per audio hour
+  ($0.156 against $0.302) and the lowest RTF of any hosted model (0.01x, 1.3 s p50).
+- **Cohere Transcribe 2 is the best on-device model measured, by a margin.** Fourth overall at
+  72.1%, running locally through mlx-audio at 0.04x RTF on an M1 Pro. It beats Qwen3-ASR 1.7B
+  by 8.9pp (adjusted [+3.3, +13.7]) and is indistinguishable from Gemini 3.8 Flash with
+  thinking off (+1.0pp) and from Apple SpeechTranscriber once adjusted (+3.7pp). Its 450M
+  Nano sibling lands tenth at 68.6% - still 5.4pp ahead of Qwen3-ASR 1.7B (adjusted
+  [+0.7, +10.1]) at a quarter of the size and 0.01x RTF. Proper nouns remain the weak axis
+  for both (49.7% and 46.0%), as for every local model.
+- **Gemini 3.8 Flash remains the cheaper of the two leaders.** Within 2.4pp of Hydrogen at
+  an eleventh of the cost, and level with Hydrogen at low thinking for about half its price.
+- **Thinking buys little on either Gemini 3.8 Flash or Qwen3.8-Omni-Flash.** Turning it off
+  costs Gemini 5.0pp (95% CI [+1.5, +8.9], adjusted wider) and saves 56% of the spend and a
+  third of the latency. On Qwen3.8-Omni-Flash it costs 1.0pp ([-1.3, +3.1], not
+  distinguishable) and saves 73% of the spend.
+- **Qwen3.8-Omni-Flash holds the price floor.** The provider meters audio at 7 tokens per
+  second and bills it at the text input rate, which puts an audio hour at $0.025 with thinking
+  and $0.007 without, in the same quality band as Gemini 3.8 Flash with thinking off. The cost
+  is speed: 0.17x RTF with thinking.
+- **On-device is competitive, for free.** Cohere Transcribe 2, its Nano and Apple
+  SpeechTranscriber all sit in the 68-72% band alongside hosted engines, at RTF of 0.04x or
+  better. None costs anything per hour, which the price chart cannot show, so they are
+  excluded from it.
 - **A generation of Grok is worth 13.6pp.** Voice Transcribe 2.0 scores 63.2% against 1.0's
-  49.6% (95% CI [+10.4, +17.1], significant adjusted) at the same $0.100 per audio hour -
-  the largest jump between two versions of anything measured here, and most of it is proper
-  nouns, which go from 23.6% to 46.2%. That moves Grok from last place to mid-field, level
-  with Qwen3-ASR 1.7B (+0.0pp, [-4.0, +4.0]) and no longer distinguishable from Groq Whisper.
-  It is also the second-fastest engine in the field behind Apple, at 0.02x RTF and a 1811 ms
-  p50. It does not reach the price/performance frontier, though: Qwen3.8-Omni-Flash with
-  thinking off is 14x cheaper ($0.007/hr) and 6.6pp better.
-- **Local models pay for it in proper nouns.** Both Qwen3-ASR sizes score ~34% there, the
-  weakest in the field apart from Grok Voice Transcribe 1.0, while their proposition scores
-  sit mid-pack. Going from 0.6B to 1.7B buys 5.4pp overall (95% CI [+2.2, +8.9]) entirely on
-  the proposition side - proper nouns do not improve at all.
+  49.6% (95% CI [+10.4, +17.1], significant adjusted) at the same $0.100 per audio hour, most
+  of it on proper nouns (23.6% to 46.2%).
+- **Qwen3-ASR pays for it in proper nouns.** Both sizes score ~34% there, while their
+  proposition scores sit mid-pack; 0.6B to 1.7B buys 5.4pp overall entirely on the
+  proposition side.
 - **Meta Muse rejects audio longer than 10 minutes.** Those samples are excluded here to keep
   the comparison fair; it is still a hard constraint in production.
 - **Pin the model id, not the alias.** xAI's `grok-stt` is a pointer to the current default,
@@ -182,8 +204,9 @@ No warranty of any kind. If a decision matters to you, run the benchmark on your
 - **Statistical reliability.** Bootstrap confidence intervals, all pairwise comparisons with a
   multiple-comparison adjustment, exact McNemar tests per axis, latency percentiles, and an
   item analysis showing which samples actually discriminate between models.
-- **Pluggable ASR adapters.** Apple SpeechTranscriber (on-device), Qwen3-ASR on Apple MLX
-  through mlx-audio (on-device), Grok Voice Transcribe, Gemini 3.8 Flash, Gemini 3.5 Transcribe,
+- **Pluggable ASR adapters.** Apple SpeechTranscriber (on-device), Qwen3-ASR and Cohere
+  Transcribe 2 on Apple MLX through mlx-audio (on-device), Grok Voice Transcribe, Gemini 4
+  Hydrogen, Gemini 3.8 Flash, Gemini Transcribe 1, Gemini 3.5 Transcribe,
   Meta Muse Voice Transcribe, Groq-hosted Whisper, OpenAI Whisper, plus generic HTTP endpoints
   and local CLI commands.
 
@@ -232,9 +255,10 @@ waiting for another Apple transcription are excluded. Because transcription runs
 resolved run conditions also record the host processor and memory; compare Apple RTF only with
 that hardware, OS, and installed speech-model assets in mind.
 
-To use the optional mlx-audio adapter - Qwen3-ASR running locally on Apple Silicon through
-[mlx-audio](https://github.com/Blaizzy/mlx-audio) - create its Python environment once
-(needs [uv](https://docs.astral.sh/uv/) and Python 3.12):
+To use the optional mlx-audio adapter - Qwen3-ASR and Cohere Transcribe 2 running locally on
+Apple Silicon through [mlx-audio](https://github.com/Blaizzy/mlx-audio) - create its Python
+environment once (needs [uv](https://docs.astral.sh/uv/) and Python 3.12; Cohere Transcribe 2
+needs mlx-audio 0.6.10 or later, so re-run it to upgrade an older environment):
 
 ```bash
 pnpm mlx:prepare
@@ -245,6 +269,7 @@ download them before measuring so the first sample is not timed with a download 
 
 ```bash
 tools/mlx-audio/.venv/bin/python -c "from mlx_audio.stt import load; load('mlx-community/Qwen3-ASR-1.7B-8bit')"
+tools/mlx-audio/.venv/bin/python -c "from mlx_audio.stt import load; load('CohereLabs/cohere-transcribe-2.0')"
 ```
 
 `model` in the config is the Hugging Face id, so any model mlx-audio can load works here
@@ -482,7 +507,14 @@ Rank  | Model                |   Overall |     Names |     Recall |  Precision |
   - `chunkSeconds`, `batchSegments`: mlx-audio chunking - the chunk length long audio is split
     into, and how many chunks are decoded in parallel. For mlx-audio, `language` is translated
     from the ISO code to the name the model conditions on (`ja` becomes `Japanese`), and an
-    unrecognised value leaves the model auto-detecting.
+    unrecognised value leaves the model auto-detecting. These apply to Qwen3-ASR only.
+  - `transcriptMode`: Cohere Transcribe on mlx-audio - `verbatim` keeps fillers and
+    repetitions, `clean` drops them. Cohere Transcribe takes `language` as the ISO code itself
+    (its library default is English, so set it), chunks long audio on its own, and has no
+    prompt or hotwords; the adapter refuses `prompt`, `keywords`, `chunkSeconds`,
+    `batchSegments` and `temperature` for it rather than let the library drop them silently.
+- **Charts (`hideFromCharts`)**: `true` leaves a model out of the published charts while
+  keeping it in every table and statistic - for an outlier that would stretch an axis.
 - **Pricing (`pricing`)**: Optional per-model price list, also available under `judge` for the LLM-as-a-judge model. All rates are USD:
   - `inputPerMTok` / `cachedInputPerMTok` / `audioInputPerMTok` / `outputPerMTok`: per 1M tokens (token-billed models).
   - `perAudioHour` / `minBillableSeconds`: per hour of audio, with an optional minimum billed length per request (duration-billed STT APIs).
@@ -490,17 +522,19 @@ Rank  | Model                |   Overall |     Names |     Recall |  Precision |
   - A model without a `pricing` block reports `-` for its ASR and combined costs and is excluded
     from the price/performance chart and Pareto frontier. Its judge cost remains visible, and the
     model remains in quality and speed comparisons. The on-device models - Apple
-    SpeechTranscriber and Qwen3-ASR on MLX - intentionally have no pricing block: they run on
+    SpeechTranscriber, Qwen3-ASR and Cohere Transcribe 2 on MLX - intentionally have no pricing block: they run on
     hardware you already own, and an invented hourly rate would not compare with a provider's
     list price.
 - **Models (`models`)**:
   - `apple`: Apple Speech framework on macOS 26+ (`speech-transcriber`, or `dictation` for the
     older on-device dictation model; each model needs its own prepared assets)
-  - `mlx-audio`: local speech-to-text on Apple MLX, e.g. `mlx-community/Qwen3-ASR-1.7B-8bit`
-    or `mlx-community/Qwen3-ASR-0.6B-8bit` (needs `pnpm mlx:prepare` and `ffmpeg`)
+  - `mlx-audio`: local speech-to-text on Apple MLX, e.g. `mlx-community/Qwen3-ASR-1.7B-8bit`,
+    `mlx-community/Qwen3-ASR-0.6B-8bit`, `CohereLabs/cohere-transcribe-2.0` or
+    `CohereLabs/cohere-transcribe-2.0-nano` (needs `pnpm mlx:prepare` and `ffmpeg`)
   - `xai`: xAI Grok Voice Transcribe (`grok-voice-transcribe-2.0`, `grok-voice-transcribe-1.0`;
     the `grok-stt` alias resolves to the provider's current default, so pin an explicit id)
-  - `gemini`: Gemini ASR (`gemini-3.8-flash`, `gemini-3.5-transcribe`, ...)
+  - `gemini`: Gemini ASR (`gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-transcribe-1`,
+    `gemini-3.5-transcribe`, ...)
   - `meta`: Meta Muse Voice Transcribe (`https://api.meta.ai/v1/asr/transcribe`, requires `ffmpeg`)
   - `groq`: Groq-hosted Whisper (OpenAI-compatible `/audio/transcriptions`)
   - `whisper`: OpenAI Whisper ASR
