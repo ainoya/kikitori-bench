@@ -63,6 +63,8 @@ export const AsrModelOptionsSchema = Schema.Struct({
   chunkSeconds: Schema.optional(Schema.Number),
   /** mlx-audio chunks decoded in parallel; above 1 amortises the weight reads. */
   batchSegments: Schema.optional(Schema.Number),
+  /** Cohere Transcribe (mlx-audio) transcript_mode: `verbatim` keeps fillers, `clean` drops them. */
+  transcriptMode: Schema.optional(Schema.String),
 });
 
 export type AsrModelOptions = typeof AsrModelOptionsSchema.Type;
@@ -125,6 +127,11 @@ export const AsrModelConfigSchema = Schema.Struct({
   apiKey: Schema.optional(Schema.String),
   options: Schema.optional(AsrModelOptionsSchema),
   pricing: Schema.optional(ModelPricingSchema),
+  /**
+   * Leave this model out of the published charts. It stays in every table and
+   * statistic; this only stops an outlier from stretching a chart's axis.
+   */
+  hideFromCharts: Schema.optional(Schema.Boolean),
 });
 
 export type AsrModelConfig = typeof AsrModelConfigSchema.Type;

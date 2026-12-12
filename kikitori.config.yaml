@@ -92,6 +92,42 @@ models:
       outputPerMTok: 12.00
       estimateAudioTokensPerSecond: 25
       estimateOutputTokensPerMinute: 175
+  gemini-transcribe-1:
+    type: gemini
+    model: gemini-transcribe-1
+    displayName: "Gemini Transcribe 1"
+    # Audio-only input; thinking is not supported by this model.
+    pricing:
+      audioInputPerMTok: 1.25
+      outputPerMTok: 7.50
+      estimateAudioTokensPerSecond: 25
+      estimateOutputTokensPerMinute: 175
+  gemini-4-hydrogen:
+    type: gemini
+    model: gemini-4-hydrogen
+    displayName: "Gemini 4 Hydrogen"
+    # Its $2.44/h and 0.41x RTF would stretch the price and speed axes until every
+    # other model crowds into one corner, so it is kept out of the charts. The
+    # tables still list it.
+    hideFromCharts: true
+    # Thinking (low | medium | high | xhigh) left at the provider default, as
+    # for Gemini 3.8 Flash above; the manifest records it as such.
+    pricing:
+      inputPerMTok: 1.50       # single input rate, audio included
+      outputPerMTok: 7.50      # thinking tokens bill as output
+      estimateAudioTokensPerSecond: 32
+      estimateOutputTokensPerMinute: 175
+  gemini-4-hydrogen-low:
+    type: gemini
+    model: gemini-4-hydrogen
+    displayName: "Gemini 4 Hydrogen (low thinking)"
+    options:
+      thinkingLevel: low       # lowest the model accepts; "minimal" is rejected
+    pricing:
+      inputPerMTok: 1.50
+      outputPerMTok: 7.50
+      estimateAudioTokensPerSecond: 32
+      estimateOutputTokensPerMinute: 175
   groq-whisper:
     type: groq
     model: whisper-large-v3
@@ -189,6 +225,23 @@ models:
     displayName: "Qwen3-ASR 0.6B (MLX, 8-bit)"
     options:
       language: ja
+  cohere-transcribe-2:
+    type: mlx-audio
+    model: CohereLabs/cohere-transcribe-2.0
+    displayName: "Cohere Transcribe 2 (MLX)"
+    options:
+      language: ja             # sent as the ISO code; the library default is English
+      transcriptMode: verbatim # stated, not defaulted: "clean" drops fillers
+    # Long audio is chunked by the library itself (~35s windows near silence),
+    # so prompt, keywords, chunkSeconds and batchSegments do not apply.
+    # Needs mlx-audio >= 0.6.10. No pricing: runs on this machine.
+  cohere-transcribe-2-nano:
+    type: mlx-audio
+    model: CohereLabs/cohere-transcribe-2.0-nano
+    displayName: "Cohere Transcribe 2 Nano (MLX)"
+    options:
+      language: ja
+      transcriptMode: verbatim
   # Example of a custom HTTP ASR endpoint:
   # my-custom-model:
   #   type: custom-http

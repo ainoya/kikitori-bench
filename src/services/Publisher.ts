@@ -66,6 +66,8 @@ export interface PublishOptions {
   outDir: string;
   locale?: Locale;
   chartDir?: string;
+  /** Models left out of the charts (still in every table). */
+  hiddenFromCharts?: readonly string[];
 }
 
 export const publishRun = (options: PublishOptions): string[] => {
@@ -75,7 +77,8 @@ export const publishRun = (options: PublishOptions): string[] => {
   fs.mkdirSync(chartDir, { recursive: true });
 
   const source = chartProvenance();
-  const charts = buildCharts(report, source);
+  const hidden = new Set(options.hiddenFromCharts ?? []);
+  const charts = buildCharts(report, source, hidden);
   const written: string[] = [];
   const chartFiles: Array<[string, string]> = [
     ["price-performance.svg", charts.costSvg],
@@ -149,6 +152,15 @@ export const publishRun = (options: PublishOptions): string[] => {
     "_Models without a calculable ASR price are excluded from the price/performance chart and frontier._",
   );
   lines.push("");
+  const hiddenNames = report.leaderboard
+    .filter((entry) => hidden.has(entry.modelId))
+    .map((entry) => entry.displayName);
+  if (hiddenNames.length > 0) {
+    lines.push(
+      `_Left out of all three charts so that their scale stays readable: ${hiddenNames.join(", ")}. Every table on this page includes ${hiddenNames.length === 1 ? "it" : "them"}._`,
+    );
+    lines.push("");
+  }
   lines.push(`![Speed versus score](${rel(path.join(chartDir, "speed-performance.svg"))})`);
   lines.push("");
   if (conditions?.models.some((condition) => condition.provider === "apple")) {

@@ -1016,8 +1016,12 @@ program
           return;
         }
         const report = JSON.parse(fs.readFileSync(reportPath, "utf-8")) as BenchmarkReport;
+        const config = yield* loadConfig();
         const written = publishRun({
           report,
+          hiddenFromCharts: Object.entries(config.models)
+            .filter(([, model]) => model.hideFromCharts === true)
+            .map(([modelId]) => modelId),
           outDir: path.resolve(process.cwd(), opts.out),
           // Published output must not depend on the locale of whoever runs this:
           // the repository is English, so English is the default here even when

@@ -44,9 +44,22 @@ const LANGUAGE_NAMES: Readonly<Record<string, string>> = {
 };
 
 /**
+ * Model families whose `generate` takes different arguments. Qwen3-ASR wants a
+ * language *name* and accepts a system prompt, hotwords and chunking; Cohere
+ * Transcribe wants an ISO 639-1 code (and raises on a name), chunks long audio
+ * itself in ~35s windows near silence, and has a `transcript_mode` instead of a
+ * prompt. mlx-audio swallows unknown keyword arguments, so sending a Qwen-only
+ * option to Cohere would be silently ignored - the adapter refuses instead.
+ */
+type MlxFamily = "qwen3-asr" | "cohere-transcribe";
+
+const familyOf = (modelName: string): MlxFamily =>
+  /cohere-transcribe/i.test(modelName) ? "cohere-transcribe" : "qwen3-asr";
+
+/**
  * Speech-to-text models run locally on Apple Silicon through
- * [mlx-audio](https://github.com/Blaizzy/mlx-audio) - Qwen3-ASR here, but the
- * helper takes any model id mlx-audio can load.
+ * [mlx-audio](https://github.com/Blaizzy/mlx-audio) - Qwen3-ASR and Cohere
+ * Transcribe here, but the helper takes any model id mlx-audio can load.
  *
  * The weights are loaded per request, because the adapter interface is one
  * process per sample; the helper times generation separately so that loading
@@ -75,11 +88,31 @@ export class MlxAudioAdapter implements AsrAdapter {
     return path.resolve(process.cwd(), "tools/mlx-audio/transcribe.py");
   }
 
+  private get family(): MlxFamily {
+    return familyOf(this.modelName);
+  }
+
   private get language(): string | undefined {
     const requested = this.options.language;
     if (!requested) return undefined;
     const primary = requested.split("-")[0]?.toLowerCase() ?? requested.toLowerCase();
+    if (this.family === "cohere-transcribe") return primary;
     return LANGUAGE_NAMES[requested.toLowerCase()] ?? LANGUAGE_NAMES[primary] ?? requested;
+  }
+
+  /** Options the family's `generate` would silently drop. */
+  private get unsupportedOptions(): ReadonlyArray<string> {
+    const o = this.options;
+    if (this.family === "cohere-transcribe") {
+      return [
+        o.prompt !== undefined ? "prompt" : undefined,
+        o.keywords !== undefined ? "keywords" : undefined,
+        o.chunkSeconds !== undefined ? "chunkSeconds" : undefined,
+        o.batchSegments !== undefined ? "batchSegments" : undefined,
+        o.temperature !== undefined ? "temperature" : undefined,
+      ].filter((name): name is string => name !== undefined);
+    }
+    return o.transcriptMode !== undefined ? ["transcriptMode"] : [];
   }
 
   private buildArgs(wavPath: string): string[] {
@@ -100,10 +133,27 @@ export class MlxAudioAdapter implements AsrAdapter {
     if (this.options.temperature !== undefined) {
       args.push("--temperature", String(this.options.temperature));
     }
+    if (this.options.transcriptMode !== undefined) {
+      args.push("--transcript-mode", this.options.transcriptMode);
+    }
     return args;
   }
 
   get parameters(): Readonly<Record<string, unknown>> {
+    if (this.family === "cohere-transcribe") {
+      return {
+        framework: "mlx-audio (Apple MLX)",
+        model: this.modelName,
+        // The library default is English, not auto-detection.
+        language: this.language ?? "en (library default)",
+        transcriptMode: this.options.transcriptMode ?? "verbatim (library default)",
+        maxTokens: this.options.maxOutputTokens ?? "1024 per window (library default)",
+        chunking: "~35s windows split near silence (library behaviour)",
+        processing: "on-device",
+        hardware: describeHostHardware(),
+        timing: "generation only (excludes model load, audio transcoding, and queue wait)",
+      };
+    }
     return {
       framework: "mlx-audio (Apple MLX)",
       model: this.modelName,
@@ -122,6 +172,17 @@ export class MlxAudioAdapter implements AsrAdapter {
 
   transcribe(audioFullPath: string, sampleId: string) {
     return Effect.gen(this, function* () {
+      const unsupported = this.unsupportedOptions;
+      if (unsupported.length > 0) {
+        return yield* Effect.fail(
+          new AsrExecutionError({
+            modelId: this.modelId,
+            sampleId,
+            message: `${this.family} through mlx-audio does not support option(s): ${unsupported.join(", ")}`,
+          }),
+        );
+      }
+
       if (!fs.existsSync(this.pythonPath)) {
         return yield* Effect.fail(
           new AsrExecutionError({

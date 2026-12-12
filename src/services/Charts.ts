@@ -134,7 +134,11 @@ export interface ChartProvenance {
   commit: string;
 }
 
-export const buildCharts = (report: BenchmarkReport, provenance: ChartProvenance): RunCharts => {
+export const buildCharts = (
+  report: BenchmarkReport,
+  provenance: ChartProvenance,
+  hiddenModelIds: ReadonlySet<string> = new Set(),
+): RunCharts => {
   const summaries = new Map<string, ModelUsageSummary>(
     (report.usageSummary?.perModel ?? []).map((m) => [m.modelId, m]),
   );
@@ -182,24 +186,27 @@ export const buildCharts = (report: BenchmarkReport, provenance: ChartProvenance
     audioHours: number;
   }
 
-  const points: Point[] = report.leaderboard.map((entry) => {
-    const usage = summaries.get(entry.modelId);
-    const audioHours = (usage?.audioSeconds ?? 0) / 3600;
-    const asrCostUsd = usage?.asrCostUsd;
-    return {
-      modelId: entry.modelId,
-      name: entry.displayName,
-      score: entry.overallScore,
-      categoryScores: entry.categoryScores,
-      costPerHour: asrCostUsd !== undefined && audioHours > 0 ? asrCostUsd / audioHours : undefined,
-      asrCostUsd,
-      judgeCostUsd: usage?.judgeCostUsd,
-      estimated: usage?.asrCostEstimated === true,
-      latencyMs: entry.averageLatencyMs,
-      rtf: entry.averageRtf,
-      audioHours,
-    };
-  });
+  const points: Point[] = report.leaderboard
+    .filter((entry) => !hiddenModelIds.has(entry.modelId))
+    .map((entry) => {
+      const usage = summaries.get(entry.modelId);
+      const audioHours = (usage?.audioSeconds ?? 0) / 3600;
+      const asrCostUsd = usage?.asrCostUsd;
+      return {
+        modelId: entry.modelId,
+        name: entry.displayName,
+        score: entry.overallScore,
+        categoryScores: entry.categoryScores,
+        costPerHour:
+          asrCostUsd !== undefined && audioHours > 0 ? asrCostUsd / audioHours : undefined,
+        asrCostUsd,
+        judgeCostUsd: usage?.judgeCostUsd,
+        estimated: usage?.asrCostEstimated === true,
+        latencyMs: entry.averageLatencyMs,
+        rtf: entry.averageRtf,
+        audioHours,
+      };
+    });
 
   const esc = (s: unknown): string =>
     String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

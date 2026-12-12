@@ -43,6 +43,10 @@ def parse_args() -> argparse.Namespace:
         help="Audio chunks decoded in parallel",
     )
     parser.add_argument("--temperature", type=float, help="Sampling temperature")
+    parser.add_argument(
+        "--transcript-mode",
+        help="Cohere Transcribe transcript_mode (verbatim or clean)",
+    )
     return parser.parse_args()
 
 
@@ -57,6 +61,7 @@ def main() -> int:
         "chunk_duration": args.chunk_duration,
         "batch_size": args.batch_size,
         "temperature": args.temperature,
+        "transcript_mode": args.transcript_mode,
     }
     options = {key: value for key, value in options.items() if value is not None}
 
