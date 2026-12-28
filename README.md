@@ -207,7 +207,7 @@ No warranty of any kind. If a decision matters to you, run the benchmark on your
 - **Pluggable ASR adapters.** Apple SpeechTranscriber (on-device), Qwen3-ASR and Cohere
   Transcribe 2 on Apple MLX through mlx-audio (on-device), Grok Voice Transcribe, Gemini 4
   Hydrogen, Gemini 3.8 Flash, Gemini Transcribe 1, Gemini 3.5 Transcribe,
-  Meta Muse Voice Transcribe, Groq-hosted Whisper, OpenAI Whisper, plus generic HTTP endpoints
+  Meta Muse Voice Transcribe, ElevenLabs Scribe, Groq-hosted Whisper, OpenAI Whisper, plus generic HTTP endpoints
   and local CLI commands.
 
 ---
@@ -299,6 +299,9 @@ GEMINI_API_KEY=your_gemini_api_key
 
 # Groq API Key (for Groq-hosted Whisper large-v3)
 GROQ_API_KEY=your_groq_api_key
+
+# ElevenLabs API Key (for Scribe)
+ELEVENLABS_API_KEY=your_elevenlabs_api_key
 
 # Meta API Key (for Muse Voice Transcribe)
 META_API_KEY=your_meta_api_key
@@ -495,7 +498,7 @@ Rank  | Model                |   Overall |     Names |     Recall |  Precision |
 - **Scoring (`scoring.fBeta`)**: 1.0 treats an omission and a fabrication as equally bad; below 1 weights precision, above 1 weights recall.
 - **Options (`options`)**: Per-model request parameters, recorded as the experiment condition of every run. Unset values keep the provider default:
   - `prompt`: transcription instruction / vocabulary biasing hint (Gemini, Whisper, Groq, xAI).
-  - `language`: language or locale hint such as `ja` or `ja-JP` (Apple, Whisper, Groq, xAI).
+  - `language`: language or locale hint such as `ja` or `ja-JP` (Apple, Whisper, Groq, xAI, ElevenLabs).
   - `temperature`, `maxOutputTokens`: decoding controls.
   - `thinkingBudget` / `thinkingLevel`: Gemini thinking controls, both nested under
     `generationConfig.thinkingConfig`. `thinkingBudget: 0` disables thinking, which cuts output
@@ -503,7 +506,9 @@ Rank  | Model                |   Overall |     Names |     Recall |  Precision |
   - `responseFormat`: `json` / `verbose_json` / `text` (Whisper, Groq).
   - `mode`, `audioEncoding`, `languageBias`: Meta Muse Voice Transcribe settings.
   - `keywords`: vocabulary biasing - Meta Muse keywords, mlx-audio hotwords (folded into the
-    model's system prompt).
+    model's system prompt), ElevenLabs keyterms (billed as an add-on).
+  - `tagAudioEvents`: ElevenLabs only, `false` by default - tags such as "(laughter)" are
+    written into the transcript, where they would be judged as words nobody said.
   - `chunkSeconds`, `batchSegments`: mlx-audio chunking - the chunk length long audio is split
     into, and how many chunks are decoded in parallel. For mlx-audio, `language` is translated
     from the ISO code to the name the model conditions on (`ja` becomes `Japanese`), and an
@@ -536,6 +541,7 @@ Rank  | Model                |   Overall |     Names |     Recall |  Precision |
   - `gemini`: Gemini ASR (`gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-transcribe-1`,
     `gemini-3.5-transcribe`, ...)
   - `meta`: Meta Muse Voice Transcribe (`https://api.meta.ai/v1/asr/transcribe`, requires `ffmpeg`)
+  - `elevenlabs`: ElevenLabs Scribe batch transcription (`scribe_v3`, `scribe_v2`)
   - `groq`: Groq-hosted Whisper (OpenAI-compatible `/audio/transcriptions`)
   - `whisper`: OpenAI Whisper ASR
   - `custom-http`: Custom REST API endpoint

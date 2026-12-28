@@ -182,6 +182,26 @@ models:
       outputPerMTok: 0.47
       estimateAudioTokensPerSecond: 7
       estimateOutputTokensPerMinute: 130
+  elevenlabs-scribe-3:
+    type: elevenlabs
+    model: scribe_v3
+    displayName: "ElevenLabs Scribe v3"
+    options:
+      language: ja
+      tagAudioEvents: false    # tags would be judged as words nobody said
+      # keywords:              # sent as keyterms; billed as an add-on
+      #   - Kubernetes
+    pricing:
+      perAudioHour: 0.20       # batch, billed per second with no minimum
+  elevenlabs-scribe-2:
+    type: elevenlabs
+    model: scribe_v2
+    displayName: "ElevenLabs Scribe v2"
+    options:
+      language: ja
+      tagAudioEvents: false
+    pricing:
+      perAudioHour: 0.20       # same list price as v3
   whisper-1:
     type: whisper
     model: whisper-1

@@ -8,6 +8,7 @@ import { XaiGrokAdapter } from "../asr/XaiGrokAdapter.js";
 import { GroqWhisperAdapter } from "../asr/GroqWhisperAdapter.js";
 import { MetaMuseAdapter } from "../asr/MetaMuseAdapter.js";
 import { QwenOmniAdapter } from "../asr/QwenOmniAdapter.js";
+import { ElevenLabsAdapter } from "../asr/ElevenLabsAdapter.js";
 import { AppleSpeechAdapter } from "../asr/AppleSpeechAdapter.js";
 import { MlxAudioAdapter } from "../asr/MlxAudioAdapter.js";
 import { CustomHttpAdapter } from "../asr/CustomHttpAdapter.js";
@@ -159,6 +160,15 @@ export const AsrRunnerLive = Layer.succeed(
               modelConf.apiKey,
               modelConf.endpoint ??
                 "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+              modelConf.options,
+            );
+          case "elevenlabs":
+            return new ElevenLabsAdapter(
+              modelId,
+              displayName,
+              modelConf.model ?? "scribe_v3",
+              modelConf.apiKey,
+              modelConf.endpoint ?? "https://api.elevenlabs.io/v1/speech-to-text",
               modelConf.options,
             );
           case "apple":

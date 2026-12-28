@@ -57,7 +57,7 @@ export const AsrModelOptionsSchema = Schema.Struct({
   audioEncoding: Schema.optional(Schema.String),
   /** Meta Muse languageBias, e.g. ["Japanese"]. */
   languageBias: Schema.optional(Schema.Array(Schema.String)),
-  /** Keyword / vocabulary biasing list (mlx-audio hotwords, Meta Muse keywords). */
+  /** Keyword / vocabulary biasing list (mlx-audio hotwords, Meta Muse keywords, ElevenLabs keyterms). */
   keywords: Schema.optional(Schema.Array(Schema.String)),
   /** mlx-audio chunk length in seconds; long audio is split into chunks. */
   chunkSeconds: Schema.optional(Schema.Number),
@@ -65,6 +65,8 @@ export const AsrModelOptionsSchema = Schema.Struct({
   batchSegments: Schema.optional(Schema.Number),
   /** Cohere Transcribe (mlx-audio) transcript_mode: `verbatim` keeps fillers, `clean` drops them. */
   transcriptMode: Schema.optional(Schema.String),
+  /** ElevenLabs tag_audio_events: writes tags such as "(laughter)" into the transcript. */
+  tagAudioEvents: Schema.optional(Schema.Boolean),
 });
 
 export type AsrModelOptions = typeof AsrModelOptionsSchema.Type;
@@ -114,6 +116,7 @@ export const AsrModelConfigSchema = Schema.Struct({
     "groq",
     "meta",
     "qwen",
+    "elevenlabs",
     "apple",
     "mlx-audio",
     "custom-http",
