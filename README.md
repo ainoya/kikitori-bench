@@ -52,20 +52,22 @@ and pairwise tests: **[docs/results.md](docs/results.md)**.
 | 2 | Gemini 4 Hydrogen (low thinking) | 77.5% | [73.0, 81.7] | 63.1% | 88.6% | **88.8%** | 0.05x | $0.402 |
 | 3 | Gemini 3.8 Flash | 76.1% | [71.5, 80.4] | 62.8% | 87.5% | 83.8% | 0.06x | $0.214 |
 | 4 | Cohere Transcribe 2 (MLX) | 72.1% | [67.7, 76.1] | 49.7% | 84.7% | 85.9% | 0.04x | on-device |
-| 5 | Gemini 3.8 Flash (thinking off) | 71.1% | [65.8, 76.3] | 58.6% | 81.0% | 80.7% | 0.04x | $0.093 |
-| 6 | Qwen3.8-Omni-Flash | 70.8% | [66.5, 75.0] | 53.7% | 81.8% | 80.7% | 0.17x | $0.025 |
-| 7 | Gemini Transcribe 1 | 70.5% | [66.1, 75.0] | 55.9% | 78.9% | 82.1% | 0.01x | $0.156 |
-| 8 | Qwen3.8-Omni-Flash (thinking off) | 69.8% | [65.6, 73.9] | 48.4% | 82.2% | 82.7% | 0.06x | **$0.007** |
-| 9 | Gemini 3.5 Transcribe | 69.2% | [64.7, 73.6] | 52.8% | 79.1% | 78.8% | 0.03x | $0.302 |
-| 10 | Cohere Transcribe 2 Nano (MLX) | 68.6% | [64.4, 72.7] | 46.0% | 80.2% | 83.0% | **0.01x** | on-device |
-| 11 | Meta Muse Voice Transcribe | 68.4% | [64.7, 72.0] | 40.1% | 81.2% | 86.1% | 0.16x | $0.180 |
-| 12 | Apple SpeechTranscriber | 68.4% | [64.4, 72.1] | 41.1% | 80.8% | 87.6% | **0.01x** | on-device |
-| 13 | Groq Whisper large-v3 | 66.4% | [62.2, 70.5] | 47.3% | 78.7% | 79.4% | 0.12x | $0.111 |
-| 14 | Qwen3-ASR 1.7B (MLX, 8-bit) | 63.2% | [58.9, 67.2] | 34.1% | 78.6% | 81.4% | 0.12x | on-device |
-| 15 | Grok Voice Transcribe 2.0 | 63.2% | [58.4, 67.8] | 46.2% | 72.6% | 77.5% | 0.02x | $0.100 |
-| 16 | Qwen3-ASR 0.6B (MLX, 8-bit) | 57.8% | [53.1, 62.3] | 34.4% | 71.6% | 75.4% | 0.05x | on-device |
-| 17 | Apple DictationTranscriber | 57.1% | [52.1, 62.1] | 44.0% | 62.7% | 78.6% | 0.03x | on-device |
-| 18 | Grok Voice Transcribe 1.0 | 49.6% | [44.8, 54.5] | 23.6% | 61.7% | 70.2% | 0.02x | $0.100 |
+| 5 | ElevenLabs Scribe v2 | 71.3% | [66.7, 75.5] | 50.6% | 84.1% | 80.1% | 0.02x | $0.200 |
+| 6 | Gemini 3.8 Flash (thinking off) | 71.1% | [65.8, 76.3] | 58.6% | 81.0% | 80.7% | 0.04x | $0.093 |
+| 7 | Qwen3.8-Omni-Flash | 70.8% | [66.5, 75.0] | 53.7% | 81.8% | 80.7% | 0.17x | $0.025 |
+| 8 | ElevenLabs Scribe v3 | 70.6% | [66.2, 74.7] | 49.5% | 83.5% | 82.3% | 0.02x | $0.200 |
+| 9 | Gemini Transcribe 1 | 70.5% | [66.1, 75.0] | 55.9% | 78.9% | 82.1% | 0.01x | $0.156 |
+| 10 | Qwen3.8-Omni-Flash (thinking off) | 69.8% | [65.6, 73.9] | 48.4% | 82.2% | 82.7% | 0.06x | **$0.007** |
+| 11 | Gemini 3.5 Transcribe | 69.2% | [64.7, 73.6] | 52.8% | 79.1% | 78.8% | 0.03x | $0.302 |
+| 12 | Cohere Transcribe 2 Nano (MLX) | 68.6% | [64.4, 72.7] | 46.0% | 80.2% | 83.0% | **0.01x** | on-device |
+| 13 | Meta Muse Voice Transcribe | 68.4% | [64.7, 72.0] | 40.1% | 81.2% | 86.1% | 0.16x | $0.180 |
+| 14 | Apple SpeechTranscriber | 68.4% | [64.4, 72.1] | 41.1% | 80.8% | 87.6% | **0.01x** | on-device |
+| 15 | Groq Whisper large-v3 | 66.4% | [62.2, 70.5] | 47.3% | 78.7% | 79.4% | 0.12x | $0.111 |
+| 16 | Qwen3-ASR 1.7B (MLX, 8-bit) | 63.2% | [58.9, 67.2] | 34.1% | 78.6% | 81.4% | 0.12x | on-device |
+| 17 | Grok Voice Transcribe 2.0 | 63.2% | [58.4, 67.8] | 46.2% | 72.6% | 77.5% | 0.02x | $0.100 |
+| 18 | Qwen3-ASR 0.6B (MLX, 8-bit) | 57.8% | [53.1, 62.3] | 34.4% | 71.6% | 75.4% | 0.05x | on-device |
+| 19 | Apple DictationTranscriber | 57.1% | [52.1, 62.1] | 44.0% | 62.7% | 78.6% | 0.03x | on-device |
+| 20 | Grok Voice Transcribe 1.0 | 49.6% | [44.8, 54.5] | 23.6% | 61.7% | 70.2% | 0.02x | $0.100 |
 
 ![Price versus score](docs/charts/price-performance.svg)
 
@@ -95,11 +97,18 @@ What the numbers said, for my use case:
 - **Gemini Transcribe 1 is the faster, cheaper 3.5 Transcribe, not a better one.** 70.5%
   against 69.2% (+1.3pp, [-1.4, +4.2], not distinguishable), at half the price per audio hour
   ($0.156 against $0.302) and the lowest RTF of any hosted model (0.01x, 1.3 s p50).
+- **ElevenLabs Scribe is fast and mid-upper pack, and v3 is no upgrade here.** Scribe v2 lands
+  fifth at 71.3% and v3 eighth at 70.6%; the 0.7pp between them ([-1.4, +3.0]) is not
+  distinguishable, at the same $0.200 per audio hour. Both run at 0.02x RTF. Gemini 3.8 Flash
+  costs about the same ($0.214) and scores 5.5pp above v3 ([+2.3, +8.8], borderline once
+  adjusted), with the widest gap on proper nouns (62.8% against 49.5%) - about half of which
+  is numeral notation rather than recognition (see the [disclaimer](#disclaimer)). Gemini
+  Transcribe 1 matches v3 (+0.1pp apart) for less.
 - **Cohere Transcribe 2 is the best on-device model measured, by a margin.** Fourth overall at
   72.1%, running locally through mlx-audio at 0.04x RTF on an M1 Pro. It beats Qwen3-ASR 1.7B
   by 8.9pp (adjusted [+3.3, +13.7]) and is indistinguishable from Gemini 3.8 Flash with
   thinking off (+1.0pp) and from Apple SpeechTranscriber once adjusted (+3.7pp). Its 450M
-  Nano sibling lands tenth at 68.6% - still 5.4pp ahead of Qwen3-ASR 1.7B (adjusted
+  Nano sibling lands twelfth at 68.6% - still 5.4pp ahead of Qwen3-ASR 1.7B (adjusted
   [+0.7, +10.1]) at a quarter of the size and 0.01x RTF. Proper nouns remain the weak axis
   for both (49.7% and 46.0%), as for every local model.
 - **Gemini 3.8 Flash remains the cheaper of the two leaders.** Within 2.4pp of Hydrogen at
@@ -159,6 +168,13 @@ leaderboard, and **use the numbers at your own risk**:
   but not an oracle. Differences smaller than a few points are noise. Those two figures were
   measured before the judge's reasoning effort was pinned to `low`, so they describe the
   method rather than this exact run.
+- **Numeral notation is scored as an error (known issue).** The deterministic scorer compares
+  surface forms, so a correct number written in kanji numerals (`二〇二六年`) does not match a
+  reference in Arabic ones (`2026年`). Models that favour kanji numerals are understated: an
+  offline estimate with both sides normalised adds 1-2pp overall to ElevenLabs Scribe v2 and
+  v3, Meta Muse and Qwen3-ASR 1.7B, and leaves the top three in place. The published scores
+  keep the original rule; normalising numerals in `src/judge/lexical.ts` and rescoring every
+  model is future work.
 - **Prices are list prices at the time of the run** (September 2026) and are recomputed from a
   price list in `kikitori.config.yaml`; they go stale.
 - **Model versions move.** A result here describes a model on a given day, nothing more.

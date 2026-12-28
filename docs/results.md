@@ -15,20 +15,22 @@ Transcription engines compared on unscripted Japanese voice-journal audio - most
 | 2 | **Gemini 4 Hydrogen (low thinking)** | **77.5%** | [73.0, 81.7] | 63.1% | 88.6% | 88.8% | 86.4% | 0.05x | 4555 / 7412 ms |
 | 3 | **Gemini 3.8 Flash** | **76.1%** | [71.5, 80.4] | 62.8% | 87.5% | 83.8% | 84.4% | 0.06x | 4669 / 13292 ms |
 | 4 | **Cohere Transcribe 2 (MLX)** | **72.1%** | [67.7, 76.1] | 49.7% | 84.7% | 85.9% | 83.6% | 0.04x | 2548 / 6657 ms |
-| 5 | **Gemini 3.8 Flash (no thinking)** | **71.1%** | [65.8, 76.3] | 58.6% | 81.0% | 80.7% | 78.7% | 0.04x | 2997 / 7793 ms |
-| 6 | **Qwen3.8-Omni-Flash** | **70.8%** | [66.5, 75.0] | 53.7% | 81.8% | 80.7% | 80.5% | 0.17x | 12226 / 35215 ms |
-| 7 | **Gemini Transcribe 1** | **70.5%** | [66.1, 75.0] | 55.9% | 78.9% | 82.1% | 79.1% | 0.01x | 1317 / 2222 ms |
-| 8 | **Qwen3.8-Omni-Flash (no thinking)** | **69.8%** | [65.6, 73.9] | 48.4% | 82.2% | 82.7% | 81.1% | 0.06x | 4364 / 10384 ms |
-| 9 | **Gemini 3.5 Transcribe** | **69.2%** | [64.7, 73.6] | 52.8% | 79.1% | 78.8% | 78.4% | 0.03x | 2305 / 3923 ms |
-| 10 | **Cohere Transcribe 2 Nano (MLX)** | **68.6%** | [64.4, 72.7] | 46.0% | 80.2% | 83.0% | 80.2% | 0.01x | 936 / 4333 ms |
-| 11 | **Meta Muse Voice Transcribe** | **68.4%** | [64.7, 72.0] | 40.1% | 81.2% | 86.1% | 82.1% | 0.16x | 11810 / 35877 ms |
-| 12 | **Apple SpeechTranscriber** | **68.4%** | [64.4, 72.1] | 41.1% | 80.8% | 87.6% | 82.0% | 0.01x | 614 / 1459 ms |
-| 13 | **Groq Whisper large-v3** | **66.4%** | [62.2, 70.5] | 47.3% | 78.7% | 79.4% | 77.9% | 0.12x | 1291 / 67733 ms |
-| 14 | **Qwen3-ASR 1.7B (MLX, 8-bit)** | **63.2%** | [58.9, 67.2] | 34.1% | 78.6% | 81.4% | 77.6% | 0.12x | 3705 / 33939 ms |
-| 15 | **Grok Voice Transcribe 2.0** | **63.2%** | [58.4, 67.8] | 46.2% | 72.6% | 77.5% | 73.1% | 0.02x | 1811 / 4875 ms |
-| 16 | **Qwen3-ASR 0.6B (MLX, 8-bit)** | **57.8%** | [53.1, 62.3] | 34.4% | 71.6% | 75.4% | 71.1% | 0.05x | 1885 / 7333 ms |
-| 17 | **Apple DictationTranscriber** | **57.1%** | [52.1, 62.1] | 44.0% | 62.7% | 78.6% | 66.0% | 0.03x | 2402 / 7585 ms |
-| 18 | **Grok Voice Transcribe 1.0** | **49.6%** | [44.8, 54.5] | 23.6% | 61.7% | 70.2% | 62.5% | 0.02x | 1142 / 3398 ms |
+| 5 | **ElevenLabs Scribe v2** | **71.3%** | [66.7, 75.5] | 50.6% | 84.1% | 80.1% | 81.7% | 0.02x | 1581 / 4237 ms |
+| 6 | **Gemini 3.8 Flash (no thinking)** | **71.1%** | [65.8, 76.3] | 58.6% | 81.0% | 80.7% | 78.7% | 0.04x | 2997 / 7793 ms |
+| 7 | **Qwen3.8-Omni-Flash** | **70.8%** | [66.5, 75.0] | 53.7% | 81.8% | 80.7% | 80.5% | 0.17x | 12226 / 35215 ms |
+| 8 | **ElevenLabs Scribe v3** | **70.6%** | [66.2, 74.7] | 49.5% | 83.5% | 82.3% | 81.8% | 0.02x | 1749 / 5213 ms |
+| 9 | **Gemini Transcribe 1** | **70.5%** | [66.1, 75.0] | 55.9% | 78.9% | 82.1% | 79.1% | 0.01x | 1317 / 2222 ms |
+| 10 | **Qwen3.8-Omni-Flash (no thinking)** | **69.8%** | [65.6, 73.9] | 48.4% | 82.2% | 82.7% | 81.1% | 0.06x | 4364 / 10384 ms |
+| 11 | **Gemini 3.5 Transcribe** | **69.2%** | [64.7, 73.6] | 52.8% | 79.1% | 78.8% | 78.4% | 0.03x | 2305 / 3923 ms |
+| 12 | **Cohere Transcribe 2 Nano (MLX)** | **68.6%** | [64.4, 72.7] | 46.0% | 80.2% | 83.0% | 80.2% | 0.01x | 936 / 4333 ms |
+| 13 | **Meta Muse Voice Transcribe** | **68.4%** | [64.7, 72.0] | 40.1% | 81.2% | 86.1% | 82.1% | 0.16x | 11810 / 35877 ms |
+| 14 | **Apple SpeechTranscriber** | **68.4%** | [64.4, 72.1] | 41.1% | 80.8% | 87.6% | 82.0% | 0.01x | 614 / 1459 ms |
+| 15 | **Groq Whisper large-v3** | **66.4%** | [62.2, 70.5] | 47.3% | 78.7% | 79.4% | 77.9% | 0.12x | 1291 / 67733 ms |
+| 16 | **Qwen3-ASR 1.7B (MLX, 8-bit)** | **63.2%** | [58.9, 67.2] | 34.1% | 78.6% | 81.4% | 77.6% | 0.12x | 3705 / 33939 ms |
+| 17 | **Grok Voice Transcribe 2.0** | **63.2%** | [58.4, 67.8] | 46.2% | 72.6% | 77.5% | 73.1% | 0.02x | 1811 / 4875 ms |
+| 18 | **Qwen3-ASR 0.6B (MLX, 8-bit)** | **57.8%** | [53.1, 62.3] | 34.4% | 71.6% | 75.4% | 71.1% | 0.05x | 1885 / 7333 ms |
+| 19 | **Apple DictationTranscriber** | **57.1%** | [52.1, 62.1] | 44.0% | 62.7% | 78.6% | 66.0% | 0.03x | 2402 / 7585 ms |
+| 20 | **Grok Voice Transcribe 1.0** | **49.6%** | [44.8, 54.5] | 23.6% | 61.7% | 70.2% | 62.5% | 0.02x | 1142 / 3398 ms |
 
 ![Price versus score](charts/price-performance.svg)
 
@@ -49,8 +51,10 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 | Gemini 4 Hydrogen | Gemini 4 Hydrogen (low thinking) | +1.1pp | [-0.4, +2.7] | [-1.7, +4.6] | ➖ |
 | Gemini 4 Hydrogen | Gemini 3.8 Flash | +2.4pp | [-0.5, +5.3] | [-3.2, +7.0] | ➖ |
 | Gemini 4 Hydrogen | Cohere Transcribe 2 (MLX) | +6.5pp | [+4.0, +9.1] | [+1.4, +10.8] | ✅ |
+| Gemini 4 Hydrogen | ElevenLabs Scribe v2 | +7.3pp | [+4.9, +9.7] | [+3.7, +13.5] | ✅ |
 | Gemini 4 Hydrogen | Gemini 3.8 Flash (no thinking) | +7.5pp | [+3.4, +11.8] | [+0.0, +16.6] | 🔸 |
 | Gemini 4 Hydrogen | Qwen3.8-Omni-Flash | +7.8pp | [+4.6, +11.0] | [+1.7, +13.8] | ✅ |
+| Gemini 4 Hydrogen | ElevenLabs Scribe v3 | +8.0pp | [+5.5, +10.7] | [+3.9, +13.4] | ✅ |
 | Gemini 4 Hydrogen | Gemini Transcribe 1 | +8.0pp | [+5.1, +11.1] | [+2.8, +13.9] | ✅ |
 | Gemini 4 Hydrogen | Qwen3.8-Omni-Flash (no thinking) | +8.7pp | [+5.6, +11.7] | [+3.8, +13.6] | ✅ |
 | Gemini 4 Hydrogen | Gemini 3.5 Transcribe | +9.4pp | [+6.4, +12.5] | [+3.5, +15.5] | ✅ |
@@ -65,8 +69,10 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 | Gemini 4 Hydrogen | Grok Voice Transcribe 1.0 | +28.9pp | [+25.1, +33.1] | [+21.6, +36.3] | ✅ |
 | Gemini 4 Hydrogen (low thinking) | Gemini 3.8 Flash | +1.4pp | [-1.6, +4.2] | [-3.7, +6.2] | ➖ |
 | Gemini 4 Hydrogen (low thinking) | Cohere Transcribe 2 (MLX) | +5.4pp | [+3.0, +8.0] | [-0.1, +9.6] | 🔸 |
+| Gemini 4 Hydrogen (low thinking) | ElevenLabs Scribe v2 | +6.2pp | [+3.8, +8.5] | [+1.8, +12.0] | ✅ |
 | Gemini 4 Hydrogen (low thinking) | Gemini 3.8 Flash (no thinking) | +6.4pp | [+2.4, +10.6] | [-1.3, +14.6] | 🔸 |
 | Gemini 4 Hydrogen (low thinking) | Qwen3.8-Omni-Flash | +6.7pp | [+3.5, +9.8] | [+1.5, +11.8] | ✅ |
+| Gemini 4 Hydrogen (low thinking) | ElevenLabs Scribe v3 | +6.9pp | [+4.6, +9.4] | [+3.3, +11.5] | ✅ |
 | Gemini 4 Hydrogen (low thinking) | Gemini Transcribe 1 | +7.0pp | [+4.2, +9.8] | [+0.8, +12.4] | ✅ |
 | Gemini 4 Hydrogen (low thinking) | Qwen3.8-Omni-Flash (no thinking) | +7.7pp | [+4.8, +10.4] | [+2.4, +12.1] | ✅ |
 | Gemini 4 Hydrogen (low thinking) | Gemini 3.5 Transcribe | +8.3pp | [+5.3, +11.3] | [+2.9, +14.4] | ✅ |
@@ -80,8 +86,10 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 | Gemini 4 Hydrogen (low thinking) | Apple DictationTranscriber | +20.4pp | [+16.1, +24.6] | [+12.0, +28.0] | ✅ |
 | Gemini 4 Hydrogen (low thinking) | Grok Voice Transcribe 1.0 | +27.9pp | [+24.1, +31.9] | [+20.1, +34.6] | ✅ |
 | Gemini 3.8 Flash | Cohere Transcribe 2 (MLX) | +4.1pp | [+1.1, +7.1] | [-0.7, +9.6] | 🔸 |
+| Gemini 3.8 Flash | ElevenLabs Scribe v2 | +4.8pp | [+1.7, +8.1] | [-1.2, +10.4] | 🔸 |
 | Gemini 3.8 Flash | Gemini 3.8 Flash (no thinking) | +5.0pp | [+1.5, +8.9] | [-0.6, +13.1] | 🔸 |
 | Gemini 3.8 Flash | Qwen3.8-Omni-Flash | +5.3pp | [+1.5, +9.3] | [-2.9, +11.9] | 🔸 |
+| Gemini 3.8 Flash | ElevenLabs Scribe v3 | +5.5pp | [+2.3, +8.8] | [+0.0, +11.6] | 🔸 |
 | Gemini 3.8 Flash | Gemini Transcribe 1 | +5.6pp | [+2.4, +8.8] | [+0.0, +11.2] | 🔸 |
 | Gemini 3.8 Flash | Qwen3.8-Omni-Flash (no thinking) | +6.3pp | [+2.5, +9.9] | [-0.1, +12.3] | 🔸 |
 | Gemini 3.8 Flash | Gemini 3.5 Transcribe | +6.9pp | [+3.4, +10.5] | [-0.4, +13.1] | 🔸 |
@@ -94,8 +102,10 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 | Gemini 3.8 Flash | Qwen3-ASR 0.6B (MLX, 8-bit) | +18.4pp | [+14.4, +22.5] | [+11.9, +26.1] | ✅ |
 | Gemini 3.8 Flash | Apple DictationTranscriber | +19.0pp | [+14.9, +23.2] | [+10.6, +26.3] | ✅ |
 | Gemini 3.8 Flash | Grok Voice Transcribe 1.0 | +26.5pp | [+22.6, +30.7] | [+19.6, +34.0] | ✅ |
+| Cohere Transcribe 2 (MLX) | ElevenLabs Scribe v2 | +0.8pp | [-2.0, +3.6] | [-3.7, +6.8] | ➖ |
 | Cohere Transcribe 2 (MLX) | Gemini 3.8 Flash (no thinking) | +1.0pp | [-2.8, +4.9] | [-6.2, +8.4] | ➖ |
 | Cohere Transcribe 2 (MLX) | Qwen3.8-Omni-Flash | +1.3pp | [-1.9, +4.5] | [-4.1, +7.9] | ➖ |
+| Cohere Transcribe 2 (MLX) | ElevenLabs Scribe v3 | +1.5pp | [-1.3, +4.4] | [-3.4, +8.1] | ➖ |
 | Cohere Transcribe 2 (MLX) | Gemini Transcribe 1 | +1.5pp | [-1.3, +4.3] | [-4.0, +6.4] | ➖ |
 | Cohere Transcribe 2 (MLX) | Qwen3.8-Omni-Flash (no thinking) | +2.2pp | [-1.1, +5.2] | [-3.1, +7.3] | ➖ |
 | Cohere Transcribe 2 (MLX) | Gemini 3.5 Transcribe | +2.9pp | [-0.1, +5.9] | [-3.0, +7.7] | ➖ |
@@ -108,7 +118,23 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 | Cohere Transcribe 2 (MLX) | Qwen3-ASR 0.6B (MLX, 8-bit) | +14.3pp | [+11.0, +17.8] | [+8.3, +20.3] | ✅ |
 | Cohere Transcribe 2 (MLX) | Apple DictationTranscriber | +15.0pp | [+11.4, +18.6] | [+8.1, +22.1] | ✅ |
 | Cohere Transcribe 2 (MLX) | Grok Voice Transcribe 1.0 | +22.4pp | [+18.8, +26.2] | [+16.6, +29.7] | ✅ |
+| ElevenLabs Scribe v2 | Gemini 3.8 Flash (no thinking) | +0.2pp | [-4.0, +4.4] | [-7.7, +9.3] | ➖ |
+| ElevenLabs Scribe v2 | Qwen3.8-Omni-Flash | +0.5pp | [-2.6, +3.6] | [-5.6, +6.4] | ➖ |
+| ElevenLabs Scribe v2 | ElevenLabs Scribe v3 | +0.7pp | [-1.4, +3.0] | [-2.7, +5.6] | ➖ |
+| ElevenLabs Scribe v2 | Gemini Transcribe 1 | +0.8pp | [-1.9, +3.6] | [-4.5, +5.8] | ➖ |
+| ElevenLabs Scribe v2 | Qwen3.8-Omni-Flash (no thinking) | +1.5pp | [-1.7, +4.5] | [-4.9, +6.5] | ➖ |
+| ElevenLabs Scribe v2 | Gemini 3.5 Transcribe | +2.1pp | [-0.6, +5.0] | [-2.2, +7.8] | ➖ |
+| ElevenLabs Scribe v2 | Cohere Transcribe 2 Nano (MLX) | +2.7pp | [-0.3, +5.7] | [-3.6, +8.0] | ➖ |
+| ElevenLabs Scribe v2 | Meta Muse Voice Transcribe | +2.9pp | [-0.6, +6.2] | [-4.2, +8.8] | ➖ |
+| ElevenLabs Scribe v2 | Apple SpeechTranscriber | +2.9pp | [-0.4, +6.3] | [-3.4, +8.5] | ➖ |
+| ElevenLabs Scribe v2 | Groq Whisper large-v3 | +4.9pp | [+1.7, +8.1] | [-1.9, +10.8] | 🔸 |
+| ElevenLabs Scribe v2 | Qwen3-ASR 1.7B (MLX, 8-bit) | +8.1pp | [+5.5, +11.1] | [+2.4, +12.9] | ✅ |
+| ElevenLabs Scribe v2 | Grok Voice Transcribe 2.0 | +8.1pp | [+4.3, +12.1] | [+1.2, +14.5] | ✅ |
+| ElevenLabs Scribe v2 | Qwen3-ASR 0.6B (MLX, 8-bit) | +13.5pp | [+10.2, +17.0] | [+7.0, +20.2] | ✅ |
+| ElevenLabs Scribe v2 | Apple DictationTranscriber | +14.2pp | [+9.9, +18.7] | [+6.5, +21.9] | ✅ |
+| ElevenLabs Scribe v2 | Grok Voice Transcribe 1.0 | +21.7pp | [+18.0, +25.6] | [+13.6, +28.6] | ✅ |
 | Gemini 3.8 Flash (no thinking) | Qwen3.8-Omni-Flash | +0.3pp | [-4.6, +5.1] | [-7.7, +9.2] | ➖ |
+| Gemini 3.8 Flash (no thinking) | ElevenLabs Scribe v3 | +0.5pp | [-3.5, +4.5] | [-6.5, +7.8] | ➖ |
 | Gemini 3.8 Flash (no thinking) | Gemini Transcribe 1 | +0.5pp | [-3.8, +4.8] | [-7.4, +8.7] | ➖ |
 | Gemini 3.8 Flash (no thinking) | Qwen3.8-Omni-Flash (no thinking) | +1.2pp | [-3.4, +5.6] | [-7.4, +9.5] | ➖ |
 | Gemini 3.8 Flash (no thinking) | Gemini 3.5 Transcribe | +1.9pp | [-2.6, +6.4] | [-7.5, +10.5] | ➖ |
@@ -121,6 +147,7 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 | Gemini 3.8 Flash (no thinking) | Qwen3-ASR 0.6B (MLX, 8-bit) | +13.3pp | [+8.5, +18.1] | [+5.0, +21.8] | ✅ |
 | Gemini 3.8 Flash (no thinking) | Apple DictationTranscriber | +14.0pp | [+9.1, +19.2] | [+4.7, +22.6] | ✅ |
 | Gemini 3.8 Flash (no thinking) | Grok Voice Transcribe 1.0 | +21.5pp | [+16.5, +26.6] | [+11.3, +30.8] | ✅ |
+| Qwen3.8-Omni-Flash | ElevenLabs Scribe v3 | +0.2pp | [-2.9, +3.5] | [-5.6, +6.8] | ➖ |
 | Qwen3.8-Omni-Flash | Gemini Transcribe 1 | +0.3pp | [-2.8, +3.4] | [-4.9, +6.3] | ➖ |
 | Qwen3.8-Omni-Flash | Qwen3.8-Omni-Flash (no thinking) | +1.0pp | [-1.3, +3.1] | [-3.1, +4.5] | ➖ |
 | Qwen3.8-Omni-Flash | Gemini 3.5 Transcribe | +1.6pp | [-1.5, +4.9] | [-3.7, +8.9] | ➖ |
@@ -133,6 +160,18 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 | Qwen3.8-Omni-Flash | Qwen3-ASR 0.6B (MLX, 8-bit) | +13.0pp | [+9.8, +16.5] | [+7.5, +20.1] | ✅ |
 | Qwen3.8-Omni-Flash | Apple DictationTranscriber | +13.7pp | [+9.4, +17.9] | [+5.2, +21.3] | ✅ |
 | Qwen3.8-Omni-Flash | Grok Voice Transcribe 1.0 | +21.2pp | [+17.1, +25.4] | [+12.2, +28.3] | ✅ |
+| ElevenLabs Scribe v3 | Gemini Transcribe 1 | +0.1pp | [-2.8, +2.9] | [-6.1, +5.8] | ➖ |
+| ElevenLabs Scribe v3 | Qwen3.8-Omni-Flash (no thinking) | +0.8pp | [-2.5, +3.8] | [-4.9, +5.8] | ➖ |
+| ElevenLabs Scribe v3 | Gemini 3.5 Transcribe | +1.4pp | [-1.6, +4.5] | [-3.5, +6.6] | ➖ |
+| ElevenLabs Scribe v3 | Cohere Transcribe 2 Nano (MLX) | +2.0pp | [-1.0, +5.0] | [-5.0, +7.3] | ➖ |
+| ElevenLabs Scribe v3 | Meta Muse Voice Transcribe | +2.2pp | [-1.1, +5.5] | [-3.8, +8.0] | ➖ |
+| ElevenLabs Scribe v3 | Apple SpeechTranscriber | +2.2pp | [-1.1, +5.6] | [-3.3, +7.8] | ➖ |
+| ElevenLabs Scribe v3 | Groq Whisper large-v3 | +4.2pp | [+1.1, +7.3] | [-1.4, +9.4] | 🔸 |
+| ElevenLabs Scribe v3 | Qwen3-ASR 1.7B (MLX, 8-bit) | +7.4pp | [+4.6, +10.3] | [+2.7, +12.2] | ✅ |
+| ElevenLabs Scribe v3 | Grok Voice Transcribe 2.0 | +7.4pp | [+3.1, +11.6] | [-1.1, +14.4] | 🔸 |
+| ElevenLabs Scribe v3 | Qwen3-ASR 0.6B (MLX, 8-bit) | +12.8pp | [+9.4, +16.2] | [+6.4, +19.6] | ✅ |
+| ElevenLabs Scribe v3 | Apple DictationTranscriber | +13.5pp | [+9.4, +17.8] | [+6.0, +20.9] | ✅ |
+| ElevenLabs Scribe v3 | Grok Voice Transcribe 1.0 | +21.0pp | [+17.3, +25.0] | [+12.6, +28.0] | ✅ |
 | Gemini Transcribe 1 | Qwen3.8-Omni-Flash (no thinking) | +0.7pp | [-2.5, +3.7] | [-5.4, +6.0] | ➖ |
 | Gemini Transcribe 1 | Gemini 3.5 Transcribe | +1.3pp | [-1.4, +4.2] | [-3.9, +6.1] | ➖ |
 | Gemini Transcribe 1 | Cohere Transcribe 2 Nano (MLX) | +1.9pp | [-1.0, +4.7] | [-3.4, +7.0] | ➖ |
@@ -202,7 +241,7 @@ _Apple transcription runs on-device, so its RTF can vary with host hardware, OS,
 
 > Every pair, not just rank-adjacent ones - a chain of indistinguishable neighbours says nothing about the models at the two ends. Paired bootstrap of the per-sample difference (same audio for every model), Bonferroni-adjusted for the number of pairs, plus an exact McNemar test per axis.
 
-Discriminating samples: **120 / 122** · Proposition recall 94/122 · Proposition precision 105/122
+Discriminating samples: **120 / 122** · Proposition recall 95/122 · Proposition precision 106/122
 
 ## Token Usage & Cost
 
@@ -226,7 +265,9 @@ Discriminating samples: **120 / 122** · Proposition recall 94/122 · Propositio
 | **Cohere Transcribe 2 (MLX)** | 2,412 | 28,074 | - | 3,233,242 | 98,728 | $0.2858 | - |
 | **Cohere Transcribe 2 Nano (MLX)** | 2,412 | 35,200 | - | 3,212,861 | 106,091 | $0.2991 | - |
 | **Gemini 4 Hydrogen (low thinking)** | 364,240 | 91,285 | $1.24 | 3,297,131 | 96,044 | $0.3485 | $1.59 |
-| **TOTAL** | | | **-** | | | **$4.85** | **-** |
+| **ElevenLabs Scribe v3** | - | - | $0.6183 | 2,456,340 | 103,545 | $0.2920 | $0.9103 |
+| **ElevenLabs Scribe v2** | - | - | $0.6183 | 2,414,893 | 104,093 | $0.2838 | $0.9021 |
+| **TOTAL** | | | **-** | | | **$5.43** | **-** |
 
 ## Experiment Conditions
 
@@ -250,5 +291,7 @@ Discriminating samples: **120 / 122** · Proposition recall 94/122 · Propositio
 | **Cohere Transcribe 2 (MLX)** | mlx-audio | `framework`: mlx-audio (Apple MLX)<br>`model`: CohereLabs/cohere-transcribe-2.0<br>`language`: ja<br>`transcriptMode`: verbatim<br>`maxTokens`: 1024 per window (library default)<br>`chunking`: ~35s windows split near silence (library behaviour)<br>`processing`: on-device<br>`hardware`: Apple M1 Pro, 32 GB RAM<br>`timing`: generation only (excludes model load, audio transcoding, and queue wait) |
 | **Cohere Transcribe 2 Nano (MLX)** | mlx-audio | `framework`: mlx-audio (Apple MLX)<br>`model`: CohereLabs/cohere-transcribe-2.0-nano<br>`language`: ja<br>`transcriptMode`: verbatim<br>`maxTokens`: 1024 per window (library default)<br>`chunking`: ~35s windows split near silence (library behaviour)<br>`processing`: on-device<br>`hardware`: Apple M1 Pro, 32 GB RAM<br>`timing`: generation only (excludes model load, audio transcoding, and queue wait) |
 | **Gemini 4 Hydrogen (low thinking)** | gemini | `model`: gemini-4-hydrogen<br>`endpoint`: generativelanguage.googleapis.com/v1beta:generateContent<br>`prompt`: Please transcribe the speech in this audio verbatim in Japanese. Do not add any preamble, explanation, or notes. Output only the transcribed text.<br>`temperature`: provider default<br>`thinkingBudget`: provider default<br>`thinkingLevel`: low<br>`maxOutputTokens`: provider default |
+| **ElevenLabs Scribe v3** | elevenlabs | `model_id`: scribe_v3<br>`endpoint`: https://api.elevenlabs.io/v1/speech-to-text<br>`language_code`: ja<br>`tag_audio_events`: false<br>`temperature`: provider default<br>`keyterms`: (none) |
+| **ElevenLabs Scribe v2** | elevenlabs | `model_id`: scribe_v2<br>`endpoint`: https://api.elevenlabs.io/v1/speech-to-text<br>`language_code`: ja<br>`tag_audio_events`: false<br>`temperature`: provider default<br>`keyterms`: (none) |
 
-_Generated by `kikitori publish` from run `run_2026-09-21T09-00-00-000Z` on 2026-12-12, at github.com/ainoya/kikitori-bench @ `140f273+local changes`._
+_Generated by `kikitori publish` from run `run_2026-09-21T09-00-00-000Z` on 2026-12-28, at github.com/ainoya/kikitori-bench @ `d8ff831+local changes`._
